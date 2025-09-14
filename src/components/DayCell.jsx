@@ -4,7 +4,7 @@ import { gregorianToHebrew, formatHebrewDateShort } from '../lib/dates';
 import { getFestividadForDate } from '../lib/festividades';
 import FestividadIndicator from './FestividadIndicator';
 
-const DayCell = ({ day, notesCount = 0 }) => {
+const DayCell = ({ day, notesCount = 0, isMobile = false }) => {
   const { setCurrentDate, setCurrentView } = useCalendarStore();
   
   const hebrew = gregorianToHebrew(day.date);
@@ -15,15 +15,52 @@ const DayCell = ({ day, notesCount = 0 }) => {
     setCurrentView('day');
   };
   
-  // Determinar el color de fondo basado en si es hoy o hay festividad
+  // VERSIÓN MÓVIL - Ultra compacta
+  if (isMobile) {
+    return (
+      <button
+        onClick={handleClick}
+        className={`aspect-square p-1 text-xs transition-colors relative ${
+          day.isToday 
+            ? 'bg-yellow-200 text-yellow-900 font-bold' 
+            : day.isCurrentMonth
+              ? 'bg-white hover:bg-slate-50 text-slate-900'
+              : 'bg-slate-100 text-slate-400'
+        }`}
+      >
+        <div className="flex flex-col h-full justify-between">
+          {/* Solo número del día en móvil */}
+          <div className={`text-center ${day.isToday ? 'text-yellow-900' : ''}`}>
+            {day.dayJs.date()}
+          </div>
+          
+          {/* Indicador de festividad muy pequeño */}
+          {festividad && (
+            <div className="text-center text-xs">
+              {festividad.emoji}
+            </div>
+          )}
+          
+          {/* Contador de notas muy pequeño */}
+          {notesCount > 0 && (
+            <div className="absolute top-0 right-0 w-3 h-3 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">
+              {notesCount > 9 ? '9+' : notesCount}
+            </div>
+          )}
+        </div>
+      </button>
+    );
+  }
+
+  // VERSIÓN DESKTOP - Completa con toda la información
   const getCellClasses = () => {
-    let baseClasses = 'min-h-16 sm:min-h-24 lg:min-h-32 p-1 sm:p-2 cursor-pointer transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset hover:shadow-md';
+    let baseClasses = 'min-h-32 p-3 cursor-pointer transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500';
     
     if (day.isToday) {
       baseClasses += ' bg-yellow-100 border-yellow-300 border-2 shadow-md hover:bg-yellow-200';
     } else if (festividad) {
-      baseClasses += ` border-2 shadow-sm hover:shadow-lg`;
-      baseClasses += ` bg-gradient-to-br from-white to-${festividad.color}10`;
+      baseClasses += ` border-2 shadow-sm hover:shadow-lg bg-gradient-to-br from-white`;
+      baseClasses += ` to-${festividad.color}10`;
     } else {
       baseClasses += ' bg-white border border-slate-200 hover:bg-slate-50';
     }
@@ -34,7 +71,7 @@ const DayCell = ({ day, notesCount = 0 }) => {
     
     return baseClasses;
   };
-  
+
   return (
     <button
       className={getCellClasses()}
@@ -43,63 +80,50 @@ const DayCell = ({ day, notesCount = 0 }) => {
     >
       <div className="h-full flex flex-col justify-between">
         <div>
-          {/* FECHA HEBREA PRIMERO - RESPONSIVA */}
+          {/* Fecha hebrea prominente en desktop */}
           {hebrew && (
-            <div className={`text-xs sm:text-sm font-bold mb-0.5 sm:mb-1 font-hebrew ${
+            <div className={`text-sm font-bold mb-1 font-hebrew ${
               day.isToday 
                 ? 'text-yellow-800' 
                 : festividad
-                  ? `text-slate-900`
+                  ? 'text-slate-900'
                   : day.isCurrentMonth ? 'text-slate-900' : 'text-slate-400'
             }`}>
               {hebrew.d} {hebrew.nombreMes}
             </div>
           )}
           
-          {/* Número del día gregoriano - secundario y más pequeño */}
-          <div className={`text-xs font-medium mb-1 sm:mb-2 ${
+          {/* Número gregoriano secundario */}
+          <div className={`text-xs font-medium mb-2 ${
             day.isToday 
-              ? 'text-yellow-700 bg-yellow-200 rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center mx-auto text-xs' 
-              : festividad
-                ? 'text-slate-600'
-                : day.isCurrentMonth ? 'text-slate-600' : 'text-slate-400'
+              ? 'text-yellow-700 bg-yellow-200 rounded-full w-5 h-5 flex items-center justify-center mx-auto' 
+              : 'text-slate-600'
           }`}>
             {day.dayJs.date()}
           </div>
         </div>
 
-        {/* Indicador de festividad con emoji - RESPONSIVO */}
+        {/* Festividad con emoji grande */}
         {festividad && (
-          <div className="mb-1 sm:mb-2 flex justify-center">
+          <div className="mb-2 flex justify-center">
             <FestividadIndicator festividad={festividad} size="small" />
           </div>
         )}
         
-        {/* Área inferior con nombre de festividad y contador de notas */}
-        <div className="flex flex-col items-center space-y-0.5 sm:space-y-1">
-          {/* Nombre COMPLETO de festividad - RESPONSIVO */}
+        <div className="flex flex-col items-center space-y-1">
+          {/* Nombre completo de festividad */}
           {festividad && (
             <div 
-              className="text-xs font-bold text-center leading-tight px-0.5 sm:px-1 py-0.5 rounded hidden sm:block"
+              className="text-xs font-bold text-center leading-tight px-1 py-0.5 rounded"
               style={{ color: festividad.color }}
             >
               {festividad.nombre}
             </div>
           )}
           
-          {/* Versión móvil - solo emoji y primera palabra */}
-          {festividad && (
-            <div 
-              className="text-xs font-bold text-center leading-tight px-0.5 py-0.5 rounded sm:hidden"
-              style={{ color: festividad.color }}
-            >
-              {festividad.nombre.split(' ')[0]}
-            </div>
-          )}
-          
           {/* Contador de notas */}
           {notesCount > 0 && (
-            <span className={`inline-flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 text-xs text-white rounded-full ${
+            <span className={`inline-flex items-center justify-center w-5 h-5 text-xs text-white rounded-full ${
               day.isToday ? 'bg-yellow-600' : 'bg-blue-600'
             }`}>
               {notesCount}
