@@ -1,0 +1,202 @@
+{
+  "festividades": [
+    {
+      "id": "rosh-hashana",
+      "nombre": "Rosh Hashaná",
+      "nombreHebreo": "ראש השנה",
+      "descripcion": "Año Nuevo Judío",
+      "emoji": "🍎",
+      "color": "#FF6B6B",
+      "duracion": 2,
+      "fechaHebrea": {
+        "mes": "Tishrei",
+        "dia": 1
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "bounce"
+    },
+    {
+      "id": "yom-kippur",
+      "nombre": "Yom Kippur",
+      "nombreHebreo": "יום כיפור",
+      "descripcion": "Día del Perdón",
+      "emoji": "🕯️",
+      "color": "#4ECDC4",
+      "duracion": 1,
+      "fechaHebrea": {
+        "mes": "Tishrei",
+        "dia": 10
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "pulse"
+    },
+    {
+      "id": "sucot",
+      "nombre": "Sucot",
+      "nombreHebreo": "סוכות",
+      "descripcion": "Fiesta de los Tabernáculos",
+      "emoji": "🏕️",
+      "color": "#45B7D1",
+      "duracion": 7,
+      "fechaHebrea": {
+        "mes": "Tishrei",
+        "dia": 15
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "swing"
+    },
+    {
+      "id": "simjat-tora",
+      "nombre": "Simjat Torá",
+      "nombreHebreo": "שמחת תורה",
+      "descripcion": "Alegría de la Torá",
+      "emoji": "📜",
+      "color": "#F39C12",
+      "duracion": 1,
+      "fechaHebrea": {
+        "mes": "Tishrei",
+        "dia": 23
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "rotate"
+    },
+    {
+      "id": "januca",
+      "nombre": "Janucá",
+      "nombreHebreo": "חנוכה",
+      "descripcion": "Festival de las Luces",
+      "emoji": "🕎",
+      "color": "#9B59B6",
+      "duracion": 8,
+      "fechaHebrea": {
+        "mes": "Kislev",
+        "dia": 25
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "glow"
+    },
+    {
+      "id": "tu-bishvat",
+      "nombre": "Tu BiShvat",
+      "nombreHebreo": "ט״ו בשבט",
+      "descripcion": "Año Nuevo de los Árboles",
+      "emoji": "🌳",
+      "color": "#27AE60",
+      "duracion": 1,
+      "fechaHebrea": {
+        "mes": "Shvat",
+        "dia": 15
+      },
+      "tipo": "festividad_menor",
+      "animacion": "grow"
+    },
+    {
+      "id": "purim",
+      "nombre": "Purim",
+      "nombreHebreo": "פורים",
+      "descripcion": "Festival de las Suertes",
+      "emoji": "🎭",
+      "color": "#E74C3C",
+      "duracion": 1,
+      "fechaHebrea": {
+        "mes": "Adar",
+        "dia": 14
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "dance"
+    },
+    {
+      "id": "pesaj",
+      "nombre": "Pesaj",
+      "nombreHebreo": "פסח",
+      "descripcion": "Pascua Judía",
+      "emoji": "🍷",
+      "color": "#8E44AD",
+      "duracion": 8,
+      "fechaHebrea": {
+        "mes": "Nisán",
+        "dia": 15
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "float"
+    },
+    {
+      "id": "lag-baomer",
+      "nombre": "Lag BaOmer",
+      "nombreHebreo": "ל״ג בעומר",
+      "descripcion": "33º día del Ómer",
+      "emoji": "🔥",
+      "color": "#FF8C00",
+      "duracion": 1,
+      "fechaHebrea": {
+        "mes": "Iyar",
+        "dia": 18
+      },
+      "tipo": "festividad_menor",
+      "animacion": "flicker"
+    },
+    {
+      "id": "shavot",
+      "nombre": "Shavot",
+      "nombreHebreo": "שבועות",
+      "descripcion": "Pentecostés",
+      "emoji": "🌾",
+      "color": "#F1C40F",
+      "duracion": 2,
+      "fechaHebrea": {
+        "mes": "Siván",
+        "dia": 6
+      },
+      "tipo": "festividad_mayor",
+      "animacion": "sway"
+    },
+    {
+      "id": "tisha-bav",
+      "nombre": "Tisha B'Av",
+      "nombreHebreo": "תשעה באב",
+      "descripcion": "9 de Av - Día de Luto",
+      "emoji": "💔",
+      "color": "#2C3E50",
+      "duracion": 1,
+      "fechaHebrea": {
+        "mes": "Av",
+        "dia": 9
+      },
+      "tipo": "ayuno",
+      "animacion": "fade"
+    },
+    {
+      "id": "selichot",
+      "nombre": "Selichot",
+      "nombreHebreo": "סליחות",
+      "descripcion": "Oraciones Penitenciales",
+      "emoji": "🙏",
+      "color": "#34495E",
+      "duracion": 7,
+      "fechaHebrea": {
+        "mes": "Elul",
+        "dia": 20
+      },
+      "tipo": "preparacion",
+      "animacion": "pray"
+    }
+  ],
+  "tiposFestividades": {
+    "festividad_mayor": {
+      "nombre": "Festividad Mayor",
+      "importancia": "alta"
+    },
+    "festividad_menor": {
+      "nombre": "Festividad Menor", 
+      "importancia": "media"
+    },
+    "ayuno": {
+      "nombre": "Día de Ayuno",
+      "importancia": "media"
+    },
+    "preparacion": {
+      "nombre": "Período de Preparación",
+      "importancia": "baja"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Clase para texto hebreo */
+.font-hebrew {
+  font-family: 'Noto Sans Hebrew', 'Arial Hebrew', 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+/* Contenedor de festividades - SIN ANIMACIONES */
+.festival-container {
+  position: relative;
+  overflow: visible;
+  transition: transform 0.2s ease;
+}
+
+.festival-emoji {
+  display: inline-block;
+  font-size: inherit;
+}
+
+/* Efecto hover simple para festividades */
+.festival-container:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+/* Mejoras para el scroll */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animación para elementos que aparecen */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Gradientes personalizados para festividades */
+.bg-gradient-festival {
+  background: linear-gradient(135deg, var(--festival-color, #64748B) 0%, transparent 100%);
+}
